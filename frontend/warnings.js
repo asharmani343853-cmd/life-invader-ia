@@ -100,7 +100,7 @@ function loadWarnings() {
             <td>${w.reason}</td>
             <td class="daysLeft center">${daysLeft}</td>
             <td class="center">—</td>
-            <td class="center">
+            <td class="center">c
                 <span class="icon edit-icon" onclick="openModal(true, ${index})">✏️</span>
                 <span class="icon delete-icon" onclick="deleteRow(${index})">🗑️</span>
             </td>
