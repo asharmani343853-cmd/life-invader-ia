@@ -4,10 +4,12 @@
     box-sizing: border-box;
     font-family: 'Nunito', Arial, sans-serif;
 }
+
 body {
     background-color: #ffffff;
     color: #1a1a1a;
 }
+
 .center {
     text-align: center;
     vertical-align: middle;
@@ -21,47 +23,86 @@ body {
     text-align: center;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
+
 .logo-text {
     font-weight: 900;
     font-size: 36px;
     letter-spacing: -0.5px;
     text-transform: uppercase;
-    text-shadow: 
+    text-shadow:
         0 1px 0 rgba(255,255,255,0.15),
         0 3px 6px rgba(0,0,0,0.3);
 }
+
 .banner p {
     font-size: 14px;
     opacity: 0.9;
     margin-top: 6px;
 }
 
-/* BACKGROUND IMAGE SECTION */
+/* BACKGROUND IMAGE */
 .page-bg {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-image: url("assets/homepagebg.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    opacity: 0.8; 
-    z-index: -1;  
+    opacity: 0.8;
+    z-index: -1;
 }
-/* MAIN BODY */
-.dashboard {
-    max-width: 500px;
-    margin: 60px auto;
+
+/* CONTENT */
+.content {
+    max-width: 1100px;
+    margin: 40px auto;
     padding: 0 20px;
-
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 25px;
 }
 
-/* BUTTON CARDS */
+/* TABLE */
+.table-container {
+    background: rgba(255,255,255,0.92);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th {
+    background: linear-gradient(90deg, #7a0c18, #b11226);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+    font-weight: 700;
+}
+
+.data-table td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* EMPTY STATE */
+.empty-row td {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 30px;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    margin: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
 .card {
     background: linear-gradient(145deg, #b11226, #7a0c18);
     color: #ffffff;
@@ -71,86 +112,22 @@ body {
     font-weight: 600;
     border-radius: 14px;
     cursor: pointer;
-
     box-shadow: 0 10px 22px rgba(0,0,0,0.25);
     transition: all 0.25s ease;
 }
+
 .card:hover {
     transform: translateY(-6px);
     box-shadow: 0 16px 30px rgba(0,0,0,0.35);
     filter: brightness(1.08);
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-    .dashboard {
-        grid-template-columns: 1fr;
-    }
-    .logo-text {
-        font-size: 28px;
-    }
-}
-
-
-/* Warnings HTML PAGE */
-
-/*  CONTENT AREA  */
-.content {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-
-/*  TABLE */
-.table-container {
-    background: rgba(255,255,255,0.92);
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.25);
-}
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-.data-table th {
-    background: linear-gradient(90deg, #7a0c18, #b11226);
-    color: #ffffff;
-    text-align: left;
-    padding: 14px;
-    font-weight: 700;
-}
-.data-table td {
-    padding: 14px;
-    border-bottom: 1px solid #ddd;
-}
-
-/* Empty state */
-.empty-row td {
-    text-align: center;
-    color: #666;
-    font-style: italic;
-    padding: 30px;
-}
-
-/* ACTION BUTTONS  */
-.action-buttons {
-    margin: 30px;
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-/* Smaller button variant */
 .card.small {
     padding: 16px 28px;
     font-size: 16px;
-    height: auto;
 }
 
-/*  MODAL  */
+/* MODAL */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -204,39 +181,34 @@ body {
     flex-wrap: wrap;
 }
 
-/* MODAL Animation */
+/* MODAL ANIMATION */
 @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.95); }
     to { opacity: 1; transform: scale(1); }
 }
 
-.center {
-    text-align: center;
-}
+/* ============================= */
+/* 🔴 FLASHING / EXPIRED STATES */
+/* ============================= */
 
-/*Days Left*/
-
-/* Flash animation for critical cells */
 @keyframes flashRed {
-  0%   { background-color: transparent; }
-  25%  { background-color: red; }
-  50%  { background-color: transparent; }
-  75%  { background-color: red; }
-  100% { background-color: transparent; }
+    0%   { background-color: transparent; color: inherit; }
+    25%  { background-color: rgba(255, 0, 0, 0.25); color: #ff2b2b; }
+    50%  { background-color: transparent; color: inherit; }
+    75%  { background-color: rgba(255, 0, 0, 0.25); color: #ff2b2b; }
+    100% { background-color: transparent; color: inherit; }
 }
 
-.flash-3 {
-  animation: flashRed 1.2s ease-in-out 3;
+.flash-5 {
+    animation: flashRed 0.6s ease-in-out 5;
 }
 
-/* Final expired state */
 .expired {
-  color: red;
-  font-weight: 800;
+    color: #ff2b2b !important;
+    font-weight: 800;
 }
 
-/* ACTION ICONS INSIDE TABLE */
-
+/* ACTION ICONS */
 .action-cell {
     text-align: center;
     white-space: nowrap;
@@ -262,4 +234,11 @@ body {
 
 .delete-icon:hover {
     color: #b11226;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .logo-text {
+        font-size: 28px;
+    }
 }
