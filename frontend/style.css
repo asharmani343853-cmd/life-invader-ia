@@ -208,6 +208,14 @@ body {
     font-weight: 800;
 }
 
+/* Fired employee name (NO animation here) */
+.name-fired {
+    color: #ff2b2b;
+    font-weight: 900;
+}
+
+
+
 /* ACTION ICONS */
 .action-cell {
     text-align: center;

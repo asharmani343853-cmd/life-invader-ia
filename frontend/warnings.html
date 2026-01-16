@@ -25,8 +25,8 @@
 
         <!-- TOP ACTION BUTTONS -->
         <div class="action-buttons">
-            <button class="card small">Call Data</button>
-            <button class="card small">Update Data</button>
+            <button class="card small" onclick="callData()">Call Data</button>
+            <button class="card small" onclick="updateDatabase()">Update Data</button>
             <button class="card small" onclick="resetTable()">Reset Table</button>
         </div>
 
@@ -86,6 +86,7 @@
     </div>
 
     <!-- PAGE SCRIPT -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script src="warnings.js"></script>
 </body>
 </html>

@@ -1,3 +1,66 @@
+const SUPABASE_URL = "https://eduigfggnendeecwiqre.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DXT4cSr_hKRGZ4Jg44idZg_RsqbS0Jn";
+let supabaseClient = null;
+
+if (window.supabase) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+} else {
+    console.warn("Supabase JS not loaded. DB disabled.");
+}
+
+/*********************************************************
+  UPDATE DATABASE (LOCAL → SUPABASE)
+ *********************************************************/
+async function updateDatabase() {
+    if (!supabaseClient) {
+        alert("Database not available.");
+        return;
+    }
+
+    const warnings = getStoredWarnings();
+    if (!warnings.length) {
+        alert("No local data to upload.");
+        return;
+    }
+
+    if (!confirm("This will overwrite database warnings. Continue?")) return;
+
+    try {
+        /* 1️⃣ CLEAR TABLE */
+        const { error: deleteError } = await supabaseClient
+            .from("warnings")
+            .delete()
+            .gte("created_at", "1970-01-01");
+
+        if (deleteError) throw deleteError;
+
+        /* 2️⃣ PREPARE PAYLOAD */
+        const payload = warnings.map(w => ({
+            name: w.name,
+            employee_id: String(w.id),
+            issue_date: w.issueDate,
+            reason: w.reason,
+            warnings_left: w.warningsLeft
+        }));
+
+        /* 3️⃣ INSERT DATA */
+        const { error: insertError } = await supabaseClient
+            .from("warnings")
+            .insert(payload);
+
+        if (insertError) throw insertError;
+
+        alert("Database successfully updated.");
+
+    } catch (err) {
+        console.error("DB UPDATE FAILED:", err);
+        alert("Database update failed. Check console.");
+    }
+}
+
 const STORAGE_KEY = "warningsData";
 const MAX_WARNINGS = 3;
 const MAX_NAME_WIDTH = 24;
@@ -100,7 +163,24 @@ function addWarning() {
     }
 
     const warnings = getStoredWarnings();
-    const record = { name, id, issueDate, reason, warningsLeft: MAX_WARNINGS };
+
+    /* 🔒 MAX ACTIVE WARNING CHECK */
+    const activeWarningsForEmployee = warnings.filter(w =>
+        w.id === id && calculateDaysLeft(w.issueDate) > 0
+    );
+
+    if (editingIndex === null && activeWarningsForEmployee.length >= MAX_WARNINGS) {
+        alert("Employee already has 3 warnings. Please fire him.");
+        return;
+    }
+
+    const record = {
+        name,
+        id,
+        issueDate,
+        reason,
+        warningsLeft: MAX_WARNINGS
+    };
 
     if (editingIndex !== null) {
         warnings[editingIndex] = record;
@@ -114,6 +194,7 @@ function addWarning() {
     loadWarnings();
 }
 
+
 /* ---------- RENDER TABLE ---------- */
 function loadWarnings() {
     const table = document.getElementById("warningsTable");
@@ -123,7 +204,7 @@ function loadWarnings() {
     if (!warnings.length) {
         table.innerHTML = `
             <tr class="empty-row">
-                <td colspan="7">Click "Add" to create a warning</td>
+                <td colspan="7">Click "Call Data" to get available data</td>
             </tr>`;
         return;
     }
@@ -138,10 +219,6 @@ function loadWarnings() {
 
         const tr = document.createElement("tr");
         tr.dataset.index = index;
-
-        if (w.warningsLeft === 0) {
-            tr.classList.add("fired");
-        }
 
         tr.innerHTML = `
             <td>${w.name} | ${w.id}</td>
@@ -158,19 +235,24 @@ function loadWarnings() {
 
         table.appendChild(tr);
 
-        /* 🔥 FLASH LOGIC */
         const daysCell = tr.querySelector(".daysLeft");
         const warningsCell = tr.querySelector(".warningsLeft");
+        const nameCell = tr.children[0];
 
+        /* 🔥 SAME FLASH LOGIC EVERYWHERE */
         if (daysLeft === 0) {
             flashAndExpire(daysCell);
         }
 
         if (w.warningsLeft === 0) {
             flashAndExpire(warningsCell);
+
+            nameCell.classList.add("name-fired");
+            flashAndExpire(nameCell);
         }
     });
 }
+
 
 
 /* ---------- DELETE ---------- */
@@ -193,13 +275,102 @@ function resetTable() {
 
 function flashAndExpire(cell) {
     cell.classList.remove("flash-5", "expired");
-    void cell.offsetWidth; // force reflow (important)
+    void cell.offsetWidth; // force reflow
     cell.classList.add("flash-5");
 
     setTimeout(() => {
         cell.classList.add("expired");
     }, 3000); // 0.6s × 5 flashes
 }
+
+
+async function updateDatabase() {
+    if (!supabaseClient) return alert("Database not available.");
+
+    const warnings = getStoredWarnings();
+    if (!warnings.length) return alert("No local data.");
+
+    if (!confirm("This will replace ALL database warnings. Continue?")) return;
+
+    try {
+        // 1️⃣ DELETE EVERYTHING
+        const { error: delErr } = await supabaseClient
+            .from("warnings")
+            .delete()
+            .gt("created_at", "1970-01-01");
+
+        if (delErr) throw delErr;
+
+        // 2️⃣ INSERT NEW DATA
+        const payload = warnings.map(w => ({
+            name: w.name,
+            employee_id: String(w.id),
+            issue_date: w.issueDate,
+            reason: w.reason,
+            warnings_left: w.warningsLeft
+        }));
+
+        const { error: insErr } = await supabaseClient
+            .from("warnings")
+            .insert(payload);
+
+        if (insErr) throw insErr;
+
+        alert("Database successfully replaced.");
+
+    } catch (err) {
+        console.error(err);
+        alert("Update failed. Check console.");
+    }
+}
+
+
+
+async function callData() {
+    if (!supabaseClient) {
+        alert("Database not available.");
+        return;
+    }
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("warnings")
+            .select("*")
+            .order("created_at", { ascending: true });
+
+        if (error) throw error;
+
+        if (!data.length) {
+            alert("Database is empty.");
+            return;
+        }
+
+        // Convert DB → Local format
+        const localWarnings = data.map(row => ({
+            name: row.name,
+            id: Number(row.employee_id),
+            issueDate: row.issue_date,
+            reason: row.reason,
+            warningsLeft: row.warnings_left // temp, recalculated next
+        }));
+
+        // Save to local storage
+        saveWarnings(localWarnings);
+
+        // Recalculate expiry + days left + warnings left
+        recalculateWarnings();
+
+        // Render UI
+        loadWarnings();
+
+        alert("Data loaded from database.");
+
+    } catch (err) {
+        console.error("CALL DATA FAILED:", err);
+        alert("Failed to load data from database.");
+    }
+}
+
 
 /*********************************************************
   DISCORD SUMMARY COPY
