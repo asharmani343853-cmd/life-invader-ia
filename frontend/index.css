@@ -1,0 +1,25 @@
+/* ===== PAGE LAYOUT ===== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 26px;
+    padding: 20px;
+}
+
+/* BUTTON WIDTH CONTROL */
+.dashboard .card {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}

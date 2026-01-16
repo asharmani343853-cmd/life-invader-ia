@@ -1,0 +1,116 @@
+/* ============================= */
+/*          STRIKES PAGE         */
+/* ============================= */
+
+/* MAIN CONTENT WRAPPER */
+.content {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ACTION BUTTONS (TOP & BOTTOM) */
+.action-buttons {
+    margin: 30px 0;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================= */
+/*            TABLE              */
+/* ============================= */
+.table-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th {
+    background: linear-gradient(90deg, #7a0c18, #b11226);
+    color: #ffffff;
+    padding: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.data-table td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+/* EMPTY STATE */
+.empty-row td {
+    padding: 30px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* ============================= */
+/*          STRIKE STATES         */
+/* ============================= */
+
+/* Expired strike */
+.strike-expired {
+    color: #ff2b2b;
+    font-weight: 800;
+}
+
+/* Converted to warning (3 strikes) */
+.strike-converted {
+    background-color: rgba(255, 0, 0, 0.12);
+    color: #ff2b2b;
+    font-weight: 900;
+}
+
+/* ============================= */
+/*         FLASHING EFFECT        */
+/* ============================= */
+@keyframes flashRed {
+    0%   { background-color: transparent; color: inherit; }
+    25%  { background-color: rgba(255, 0, 0, 0.25); color: #ff2b2b; }
+    50%  { background-color: transparent; color: inherit; }
+    75%  { background-color: rgba(255, 0, 0, 0.25); color: #ff2b2b; }
+    100% { background-color: transparent; color: inherit; }
+}
+
+.flash-5 {
+    animation: flashRed 0.6s ease-in-out 5;
+}
+
+/* ============================= */
+/*          ACTION ICONS          */
+/* ============================= */
+.action-cell {
+    white-space: nowrap;
+}
+
+.icon {
+    cursor: pointer;
+    font-size: 18px;
+    margin: 0 6px;
+    user-select: none;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.icon:hover {
+    transform: scale(1.2);
+    opacity: 0.85;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .data-table {
+        font-size: 13px;
+    }
+}
