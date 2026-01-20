@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Life Invader IA | Strikes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="strikes.css">
+</head>
+
+<body>
+    <div class="page-bg"></div>
+
+    <!-- Header -->
+    <header class="banner">
+        <h1 class="logo-text">Strikes</h1>
+        <p>Life Invader Internal Affairs Department</p>
+    </header>
+
+    <main class="content">
+
+        <!-- TOP ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="card small" onclick="callStrikeData()">Call Data</button>
+            <button class="card small" onclick="updateStrikeDatabase()">Update Data</button>
+            <button class="card small" onclick="resetStrikes()">Reset Table</button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:center;">Name | ID</th>
+                        <th style="text-align:center;">Issue Date</th>
+                        <th style="text-align:center;">Expiry Date</th>
+                        <th style="text-align:center;">Days Left</th>
+                        <th style="text-align:center;">Strikes Left</th>
+                        <th style="text-align:center;">Reason</th>
+                        <th style="text-align:center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="strikesTable">
+                    <tr class="empty-row">
+                        <td colspan="7">Click "Add" to create a strike</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BOTTOM ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="card small" onclick="openStrikeModal()">Add</button>
+            <button class="card small" onclick="copyStrikeSummary()">Summary</button>
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2>Add Strike</h2>
+
+            <label>Name</label>
+            <input type="text" id="nameInput" required>
+
+            <label>ID</label>
+            <input type="number" id="idInput" min="1" max="999999" required>
+
+            <label>Issue Date</label>
+            <input type="date" id="issueDateInput" required>
+
+            <label>Reason</label>
+            <textarea id="reasonInput" required></textarea>
+
+            <div class="modal-actions">
+                <button class="card small" onclick="addStrike()">Save</button>
+                <button class="card small" onclick="clearStrikeModal()">Clear</button>
+                <button class="card small" onclick="closeStrikeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="strike.js"></script>
+</body>
+</html>
